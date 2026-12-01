@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src * data: blob:; media-src * data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; object-src 'none'">
+  <title>geeWrite</title>
+  <link rel="stylesheet" href="../../node_modules/material-symbols/outlined.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="write.css">
+  <link rel="stylesheet" href="motion.css">
+</head>
+<body>
+  <div id="app">
+    <header id="titlebar">
+      <img class="tb-logo" src="logo.png" alt="">
+      <div class="qat">
+        <label class="autosave" title="AutoSave saves your document automatically while you work"><span>AutoSave</span><span class="toggle" id="autosave"><span class="knob"></span><span class="tl">Off</span></span></label>
+        <button class="qb" data-cmd="save" title="Save (Ctrl+S)"><span class="ms">save</span></button>
+        <button class="qb" data-cmd="undo" id="qUndo" title="Undo (Ctrl+Z)"><span class="ms">undo</span></button>
+        <button class="qb caret" data-menu="undoList" title="Undo history"><span class="ms">arrow_drop_down</span></button>
+        <button class="qb" data-cmd="redo" id="qRedo" title="Redo (Ctrl+Y)"><span class="ms">redo</span></button>
+        <button class="qb caret" data-menu="qat" title="Customize Quick Access Toolbar"><span class="ms">arrow_drop_down</span></button>
+      </div>
+      <div class="tb-title" id="docTitle">Document1 - geeWrite</div>
+      <div class="tb-search"><span class="ms">search</span><input id="tellMe" placeholder="Search" autocomplete="off" spellcheck="false"></div>
+      <div class="tb-right">
+        <div class="avatar" id="avatar" title="Account"><span class="ms">person</span></div>
+        <button class="wc" id="wcMin" title="Minimize"><span class="ms">remove</span></button>
+        <button class="wc" id="wcMax" title="Restore Down"><span class="ms">filter_none</span></button>
+        <button class="wc close" id="wcClose" title="Close"><span class="ms">close</span></button>
+      </div>
+    </header>
+    <nav id="tabs"></nav>
+    <section id="ribbon"></section>
+    <div id="workspace">
+      <aside id="sidePane" class="hidden"></aside>
+      <main id="editorArea">
+        <div id="scroller">
+          <div id="zoomBox">
+            <div id="zoomer">
+              <div id="pages">
+                <div id="sheets"></div>
+                <div id="doc" class="docflow" contenteditable="true" spellcheck="true"></div>
+                <div id="floats"></div>
+                <div id="selLayer"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <footer id="status">
+      <button class="sb" id="stPage">Page 1 of 1</button>
+      <button class="sb" id="stWords">0 words</button>
+      <button class="sb ico" id="stProof" title="Proofing"><span class="ms">spellcheck</span></button>
+      <span class="sb" id="stLang">English</span>
+      <span class="grow"></span>
+      <button class="sb" id="stFocus"><span class="ms">center_focus_strong</span> Focus</button>
+      <button class="sb ico" data-view="read" title="Read Mode"><span class="ms">chrome_reader_mode</span></button>
+      <button class="sb ico" data-view="print" title="Print Layout"><span class="ms">description</span></button>
+      <button class="sb ico" data-view="web" title="Web Layout"><span class="ms">web</span></button>
+      <button class="sb ico" id="zOut" title="Zoom Out"><span class="ms">remove</span></button>
+      <input type="range" id="zoomSlider" min="10" max="500" value="100">
+      <button class="sb ico" id="zIn" title="Zoom In"><span class="ms">add</span></button>
+      <button class="sb" id="zPct">100%</button>
+    </footer>
+  </div>
+  <div id="backstage" class="hidden"></div>
+  <div id="popups"></div>
+  <input type="file" id="fileInput" accept=".docx,.txt,.md,.html,.htm" class="hidden">
+  <input type="file" id="mediaInput" class="hidden" multiple>
+  <script src="../../node_modules/jszip/dist/jszip.min.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/docx-import.js"></script>
+  <script src="js/docx-export.js"></script>
+  <script src="js/ribbon.js"></script>
+  <script src="js/panes.js"></script>
+  <script src="js/backstage.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+{
+  "name": "geewrite",
+  "productName": "geeWrite",
+  "version": "1.0.1",
+  "description": "Word processor that opens, edits and saves Word (.docx) documents",
+  "main": "src/main.js",
+  "homepage": "https://github.com/Mwixy/geeWrite",
+  "author": {
+    "name": "Mwixy",
+    "email": "137167320+Mwixy@users.noreply.github.com"
+  },
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "icon": "electron scripts/make-icon.js",
+    "dist": "electron-builder --linux deb AppImage",
+    "dist:deb": "electron-builder --linux deb",
+    "dist:win": "electron-builder --win nsis zip",
+    "selftest": "electron . --selftest"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "material-symbols": "^0.27.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  },
+  "build": {
+    "appId": "org.geewrite.app",
+    "productName": "geeWrite",
+    "files": [
+      "src/**/*",
+      "build/icons/**/*"
+    ],
+    "fileAssociations": [
+      {
+        "ext": "docx",
+        "name": "Word Document",
+        "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      }
+    ],
+    "linux": {
+      "target": [
+        "deb",
+        "AppImage"
+      ],
+      "category": "Office;WordProcessor",
+      "icon": "build/icons",
+      "executableName": "geewrite",
+      "maintainer": "Mwixy <137167320+Mwixy@users.noreply.github.com>",
+      "synopsis": "Word processor that opens and saves Word (.docx) files",
+      "description": "geeWrite opens, edits and saves Word (.docx) documents with pages, styles, tables and freely placed pictures."
+    },
+    "deb": {
+      "packageCategory": "editors",
+      "priority": "optional"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "zip"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "geeWrite",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "snap": {
+      "grade": "stable",
+      "confinement": "strict",
+      "summary": "Word processor that opens and saves Word (.docx) files",
+      "base": "core22",
+      "plugs": [
+        "default"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mwixy/geeWrite.git"
+  }
+}
